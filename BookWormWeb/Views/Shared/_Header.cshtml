@@ -1,0 +1,86 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<header class="sticky-top border-bottom bg-body shadow-sm">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg py-2">
+
+            @* ===== Логотип ===== *@
+            <a asp-controller="Home" asp-action="Index"
+               class="navbar-brand d-flex align-items-center gap-2 fw-bold">
+                <span class="fs-3">🐛</span>
+                <span>Книжный червь</span>
+            </a>
+
+            @* ===== Гамбургер для мобильных ===== *@
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+
+                @* ===== Навигация ===== *@
+                <ul class="navbar-nav mx-lg-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a asp-controller="Home" asp-action="Index"
+                           class="nav-link @(currentController == "Home" ? "active" : "")">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a asp-controller="Statistics" asp-action="Index"
+                           class="nav-link @(currentController == "Statistics" ? "active" : "")">Статистика</a>
+                    </li>
+                    <li class="nav-item">
+                        <a asp-controller="Gallery" asp-action="Index"
+                           class="nav-link @(currentController == "Gallery" ? "active" : "")">Галерея</a>
+                    </li>
+                    <li class="nav-item">
+                        <a asp-controller="Tracker" asp-action="Index"
+                           class="nav-link @(currentController == "Tracker" ? "active" : "")">Трекер</a>
+                    </li>
+                    <li class="nav-item">
+                        <a asp-controller="Challenge" asp-action="Index"
+                           class="nav-link @(currentController == "Challenge" ? "active" : "")">Челлендж</a>
+                    </li>
+                    <li class="nav-item">
+                        <a asp-controller="Library" asp-action="Index"
+                           class="nav-link @(currentController == "Library" ? "active" : "")">Библиотека</a>
+                    </li>
+                </ul>
+
+                @* ===== Вход/регистрация ИЛИ профиль ===== *@
+                <div class="d-flex align-items-center gap-2">
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <a asp-controller="Profile" asp-action="Index"
+                           class="btn btn-outline-primary btn-sm">
+                            @User.Identity!.Name
+                        </a>
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">Выйти</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-sm">Войти</a>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-sm">Регистрация</a>
+
+                    }
+
+                    @* ===== Переключатель темы ===== *@
+                    <button id="themeToggle" class="btn btn-outline-secondary btn-sm"
+                            type="button" aria-label="Переключить тему">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
