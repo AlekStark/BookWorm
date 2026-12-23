@@ -5,10 +5,14 @@ using Microsoft.EntityFrameworkCore;
 using BookWormWeb.Extensions;
 using BookWormWeb.Settings;
 using BookWormWeb.Services;
+using BookWormWeb.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add<GlobalExceptionFilter>();
+});
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -35,6 +39,8 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
+
+app.UseStatusCodePagesWithReExecute("/UnderDevelopment/Index");
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();

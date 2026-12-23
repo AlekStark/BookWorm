@@ -29,3 +29,52 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.under-development {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.ud-card {
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    padding: 48px 40px;
+    max-width: 420px;
+}
+
+.ud-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.ud-card h1 {
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: 24px;
+    color: #2e2a24;
+    margin: 0 0 12px 0;
+}
+
+.ud-card p {
+    color: #6b665e;
+    margin: 0 0 24px 0;
+}
+
+.ud-btn {
+    display: inline-block;
+    padding: 11px 24px;
+    border-radius: 6px;
+    background-color: #1c5d99;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+    .ud-btn:hover {
+        background-color: #164a7a;
+    }
