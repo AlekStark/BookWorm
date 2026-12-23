@@ -1,0 +1,62 @@
+﻿@model BookWormWeb.ViewModels.User.EditProfileViewModel
+@{
+    ViewData["Title"] = "Редактирование профиля";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4 text-center">Редактирование профиля</h1>
+
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <form asp-action="EditProfile" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label asp-for="DisplayName" class="form-label"></label>
+                        <input asp-for="DisplayName" class="form-control" />
+                        <span asp-validation-for="DisplayName" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Bio" class="form-label"></label>
+                        <textarea asp-for="Bio" class="form-control" rows="4"></textarea>
+                        <span asp-validation-for="Bio" class="text-danger"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label d-block">Аватар</label>
+
+                        <div class="text-center mb-2">
+                            @if (!string.IsNullOrEmpty(Model.CurrentAvatarUrl))
+                            {
+                                <img src="@Model.CurrentAvatarUrl" alt="Аватар" class="rounded-circle border shadow-sm"
+                                     style="width: 100px; height: 100px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <div class="bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center"
+                                     style="width: 100px; height: 100px; font-size: 2rem;">
+                                    @(Model.DisplayName?.FirstOrDefault().ToString().ToUpper() ?? "?")
+                                </div>
+                            }
+                        </div>
+
+                        <input asp-for="AvatarFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
+                        <span asp-validation-for="AvatarFile" class="text-danger"></span>
+                        <div class="form-text">JPG, PNG или WebP до 2 МБ</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Сохранить</button>
+                </form>
+
+                <hr class="my-4" />
+                <a asp-action="Profile" class="btn btn-outline-secondary w-100">Назад к профилю</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

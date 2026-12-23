@@ -1,4 +1,11 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿document.addEventListener('DOMContentLoaded', function () {
+    var filterForm = document.getElementById('filter-form');
+    var statusFilter = document.getElementById('statusFilter');
 
-// Write your JavaScript code.
+    if (statusFilter && filterForm) {
+        statusFilter.addEventListener('change', function () {
+            filterForm.requestSubmit();
+        });
+    }
+});
+

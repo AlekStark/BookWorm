@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace BookWormWeb.ViewModels;
+namespace BookWormWeb.ViewModels.User;
 
 public class RegisterViewModel
 {

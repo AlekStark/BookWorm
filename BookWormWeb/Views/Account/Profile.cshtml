@@ -1,0 +1,64 @@
+﻿@model BookWormWeb.ViewModels.User.ProfileViewModel
+@{
+    ViewData["Title"] = "Профиль";
+}
+
+<div class="profile-spread profile-spread-large">
+    <!-- Левая страница: профиль -->
+    <div class="page-left">
+        <div class="profile-avatar">
+            @if (!string.IsNullOrEmpty(Model.AvatarUrl))
+            {
+                <img src="@Model.AvatarUrl" alt="Аватар" />
+            }
+            else
+            {
+                <div class="profile-avatar-placeholder">@(Model.DisplayName?.FirstOrDefault().ToString().ToUpper() ?? "?")</div>
+            }
+        </div>
+
+        <h1 class="profile-name">@(Model.DisplayName ?? Model.UserName)</h1>
+        <p class="profile-username">@@@Model.UserName</p>
+
+        <div class="info-block">
+            <label class="info-label">О себе</label>
+            @if (!string.IsNullOrEmpty(Model.Bio))
+            {
+                <p class="info-text">@Model.Bio</p>
+            }
+            else
+            {
+                <p class="info-text info-muted">Пока ничего не рассказано.</p>
+            }
+        </div>
+
+        <div class="info-block">
+            <label class="info-label">В BookWorm</label>
+            <p class="info-text">С @Model.CreatedAt.ToString("dd.MM.yyyy")</p>
+        </div>
+
+        <a asp-action="EditProfile" class="btn-edit-inline">РЕДАКТИРОВАТЬ</a>
+    </div>
+
+    <!-- Правая страница: статистика чтения -->
+    <div class="page-right">
+        <label class="info-label">Моя статистика</label>
+
+        <div class="stats-list">
+            <div class="stat-item">
+                @* <span class="stat-value">@Model.BooksRead</span> *@
+                <span class="stat-name">прочитано книг</span>
+            </div>
+            <div class="stat-item">
+               @*  <span class="stat-value">@Model.BooksInProgress</span> *@
+                <span class="stat-name">в процессе</span>
+            </div>
+            <div class="stat-item">
+                @* <span class="stat-value">@Model.ReviewsCount</span> *@
+                <span class="stat-name">оставлено отзывов</span>
+            </div>
+        </div>
+
+        <a asp-action="Index" asp-controller="Home" class="btn-back">НАЗАД</a>
+    </div>
+</div>

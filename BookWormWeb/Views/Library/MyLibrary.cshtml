@@ -1,0 +1,143 @@
+﻿@model BookWormWeb.ViewModels.LibraryViewModel
+@{
+    ViewData["Title"] = "Моя Библиотека";
+}
+
+<div class="library-page">
+    <header class="library-header">
+        <h1>Моя Библиотека</h1>
+
+        <div class="library-controls">
+            <form method="get" asp-action="MyLibrary" id="filter-form" class="filter-form">
+                <label for="statusFilter" class="filter-label">Статус:</label>
+                @Html.DropDownList("statusFilter", Model.StatusOptions, Model.StatusFilter,
+                    new
+                    {
+                        id = "statusFilter",
+                        @class = "status-filter",
+                        onchange = "document.forms['filter-form'].submit()"
+                    })
+            </form>
+
+            <a asp-controller="Library" asp-action="AddBook" class="btn-add-book">
+                + Добавить книгу
+            </a>
+        </div>
+    </header>
+
+    @if (Model.Books.Any())
+    {
+        <div class="books-grid">
+            @foreach (var book in Model.Books)
+            {
+                <article class="book-card">
+                    <div class="book-cover-placeholder">
+                        @if (book.CoverImage != null && book.CoverImage.Length > 0)
+                        {
+                            <img src="data:@book.CoverImageType;base64,@Convert.ToBase64String(book.CoverImage)"
+                                 alt="Обложка: @book.Title" loading="lazy" />
+                        }
+                        else if (!string.IsNullOrEmpty(book.CoverUrl))
+                        {
+                            <img src="@book.CoverUrl" alt="Обложка: @book.Title" loading="lazy" />
+                        }
+                        else
+                        {
+                            <span class="no-cover-text">Обложка</span>
+                        }
+                    </div>
+
+                    <div class="book-info">
+                        <h3 class="book-title">@book.Title</h3>
+                        <p class="book-author">@book.Author</p>
+
+                        @if (book.TotalPages.HasValue && book.TotalPages > 0)
+                        {
+                            var progress = Math.Min(100, Math.Round(book.PagesRead * 100.0 / book.TotalPages.Value, 1));
+
+                            <p class="book-pages-text">@book.PagesRead / @book.TotalPages стр.</p>
+
+                            <div class="progress-container">
+                                <div class="progress-bar-bg">
+                                    <div class="progress-fill"
+                                         style="width: @progress.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%"></div>
+                                </div>
+
+                                <span class="progress-status-badge status-@book.Status.ToString().ToLower()">
+                                    @(book.Status switch
+                                    {
+                                        BookStatus.WantToRead => "Хочу прочитать",
+                                        BookStatus.Reading => "В процессе",
+                                        BookStatus.Read => "Прочитано",
+                                        _ => book.Status.ToString()
+                                    })
+                                </span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="progress-container">
+                                <div class="progress-bar-bg">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-status-badge status-@book.Status.ToString().ToLower()">
+                                    @(book.Status switch
+                                    {
+                                        BookStatus.WantToRead => "Хочу прочитать",
+                                        BookStatus.Reading => "В процессе",
+                                        BookStatus.Read => "Прочитано",
+                                        _ => book.Status.ToString()
+                                    })
+                                </span>
+                            </div>
+                        }
+
+                        <!-- Форма обновления прогресса и статуса прямо на карточке -->
+                        <form asp-controller="Library" asp-action="UpdateProgress" method="post" class="card-progress-form">
+                            <input type="hidden" name="bookId" value="@book.Id" />
+
+                            <div class="progress-inputs">
+                                <input type="number" name="pagesRead" value="@book.PagesRead"
+                                       min="0" @(book.TotalPages.HasValue && book.TotalPages > 0
+                                            ? $"max={book.TotalPages}"
+                                            : "")
+                                       class="pages-input" aria-label="Прочитано страниц" />
+
+                                <select name="status" class="status-select" aria-label="Статус">
+                                    <option value="WantToRead" selected="@(book.Status == BookStatus.WantToRead)">Хочу прочитать</option>
+                                    <option value="Reading" selected="@(book.Status == BookStatus.Reading)">В процессе</option>
+                                    <option value="Read" selected="@(book.Status == BookStatus.Read)">Прочитано</option>
+                                </select>
+
+                                <button type="submit" class="save-progress-btn" title="Сохранить прогресс">✓</button>
+                            </div>
+                        </form>
+                    </div>
+                </article>
+            }
+        </div>
+
+        @if (Model.TotalPages > 1)
+        {
+            <div class="pagination">
+                @if (Model.HasPreviousPage)
+                {
+                    <a asp-action="MyLibrary" asp-route-pageNumber="@(Model.PageNumber - 1)" asp-route-statusFilter="@Model.StatusFilter" class="pagination-btn">← Назад</a>
+                }
+                <span class="pagination-info">Страница @Model.PageNumber из @Model.TotalPages</span>
+                @if (Model.HasNextPage)
+                {
+                    <a asp-action="MyLibrary" asp-route-pageNumber="@(Model.PageNumber + 1)" asp-route-statusFilter="@Model.StatusFilter" class="pagination-btn">Вперёд →</a>
+                }
+            </div>
+        }
+    }
+    else
+    {
+        <div class="empty-state">
+            <h2>Ваша библиотека пока пуста</h2>
+            <p>Добавьте первую книгу, чтобы начать отслеживать прогресс чтения.</p>
+            <a asp-controller="Library" asp-action="AddBook" class="btn-add-book">+ Добавить книгу</a>
+        </div>
+    }
+</div>
