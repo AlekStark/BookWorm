@@ -1,4 +1,4 @@
-﻿using BookWormWeb.Models;
+﻿using BookWormWeb.Models.Enums;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.ComponentModel.DataAnnotations;
 
@@ -24,10 +24,6 @@ public class AddBookViewModel
     [Display(Name = "Всего страниц")]
     public int? TotalPages { get; set; }
 
-    [Range(0, 10000, ErrorMessage = "Прочитано страниц не может быть отрицательным")]
-    [Display(Name = "Прочитано страниц")]
-    public int PagesRead { get; set; }
-
     [Display(Name = "Статус")]
     public BookStatus Status { get; set; } = BookStatus.WantToRead;
 
@@ -37,6 +33,22 @@ public class AddBookViewModel
 
     [Display(Name = "Обложка (файл)")]
     public IFormFile? CoverFile { get; set; }
+
+    [Display(Name = "Год издания")]
+    [Range(1450, 2100, ErrorMessage = "Укажите корректный год издания")]
+    public int? PublishedYear { get; set; }
+
+    [Display(Name = "Издательство")]
+    [StringLength(100, ErrorMessage = "Не больше 100 символов")]
+    public string? Publisher { get; set; }
+
+    [Display(Name = "Формат")]
+    public BookFormat[] SelectedFormats { get; set; } = Array.Empty<BookFormat>();
+
+    [Display(Name = "Краткое описание")]
+    [StringLength(2000, ErrorMessage = "Описание не длиннее 2000 символов")]
+    [DataType(DataType.MultilineText)]
+    public string? Description { get; set; }
 
     // Список статусов для выпадающего списка
     public List<SelectListItem> StatusOptions { get; set; } = new()

@@ -1,8 +1,83 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model BookWormWeb.ViewModels.Library.CatalogViewModel
+@{
+    ViewData["Title"] = "Каталог книг";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="library-page">
+    <header class="library-header">
+        <h1>Каталог книг</h1>
+
+        <div class="library-controls">
+            <form method="get" asp-action="Index" class="filter-form">
+                <input type="text" name="search" value="@Model.Search"
+                       placeholder="Название или автор…" class="search-input" />
+                <button type="submit" class="btn-search">Найти</button>
+            </form>
+        </div>
+    </header>
+
+    @if (Model.Books.Any())
+    {
+        <div class="books-grid">
+            @foreach (var book in Model.Books)
+            {
+                <a asp-action="Details" asp-route-id="@book.Id" class="book-card book-card-compact">
+                    <div class="book-cover-placeholder">
+                        @if (book.CoverImage != null && book.CoverImage.Length > 0)
+                        {
+                            <img src="data:@book.CoverImageType;base64,@Convert.ToBase64String(book.CoverImage)"
+                                 alt="Обложка: @book.Title" loading="lazy" />
+                        }
+                        else if (!string.IsNullOrEmpty(book.CoverUrl))
+                        {
+                            <img src="@book.CoverUrl" alt="Обложка: @book.Title" loading="lazy" />
+                        }
+                        else
+                        {
+                            <partial name="_CoverPlaceholder" model="book.Title" />
+                        }
+                    </div>
+
+
+                    <div class="book-info">
+                        <h3 class="book-title">@book.Title</h3>
+                        <p class="book-author">@book.Author</p>
+                        @if (book.IsInLibrary)
+                        {
+                            <span class="in-library-badge">✓</span>
+                        }
+                    </div>
+                </a>
+            }
+        </div>
+
+        @if (Model.TotalPages > 1)
+        {
+            <div class="pagination">
+                @if (Model.HasPreviousPage)
+                {
+                    <a asp-action="Index" asp-route-pageNumber="@(Model.PageNumber - 1)" asp-route-search="@Model.Search" class="pagination-btn">← Назад</a>
+                }
+                <span class="pagination-info">Страница @Model.PageNumber из @Model.TotalPages</span>
+                @if (Model.HasNextPage)
+                {
+                    <a asp-action="Index" asp-route-pageNumber="@(Model.PageNumber + 1)" asp-route-search="@Model.Search" class="pagination-btn">Вперёд →</a>
+                }
+            </div>
+        }
+    }
+    else
+    {
+        <div class="empty-state empty-search">
+            <div class="empty-icon">🔍</div>
+            <h2>Ничего не найдено</h2>
+            <p>По запросу «@Model.Search» книги в каталоге нет.</p>
+            <p class="empty-hint">Возможно, стоит добавить её самостоятельно?</p>
+
+            <a asp-controller="Library" asp-action="AddBook"
+               asp-route-search="@Model.Search" class="btn-add-book">
+                + Добавить «@Model.Search» вручную
+            </a>
+        </div>
+    }
 </div>

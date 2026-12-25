@@ -1,11 +1,10 @@
-﻿using BookWormWeb.Models;
-using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace BookWormWeb.ViewModels;
+namespace BookWormWeb.ViewModels.Library;
 
 public class LibraryViewModel
 {
-    public List<Book> Books { get; set; } = new();
+    public List<UserBookViewModel> Books { get; set; } = new();
     public string? StatusFilter { get; set; }
     public int PageNumber { get; set; } = 1;
     public int TotalPages { get; set; } = 1;

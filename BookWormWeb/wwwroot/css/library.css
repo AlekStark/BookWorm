@@ -1,476 +1,451 @@
-﻿/* Контейнер страницы */
-.library-page {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 24px;
+﻿.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 14px;
 }
 
-/* Шапка: заголовок, фильтр, кнопка */
-.library-header {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    margin-bottom: 32px;
+.book-card-compact {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.15s, box-shadow 0.15s;
 }
 
-    .library-header h1 {
-        font-family: 'Merriweather', Georgia, serif;
-        font-size: 32px;
-        color: #2e2a24;
-        margin: 0;
+    .book-card-compact:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
 
-.library-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    align-items: center;
-}
+    .book-card-compact .book-cover-placeholder {
+        aspect-ratio: 2 / 3;
+    }
 
-/* Фильтр */
-.filter-form {
-    display: flex;
-    align-items: center;
-}
+        .book-card-compact .book-cover-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
 
-.filter-label {
-    font-size: 14px;
-    color: #6b665e;
-    margin-right: 8px;
-}
+    .book-card-compact .book-info {
+        padding: 8px 10px;
+    }
 
-.status-filter {
+    .book-card-compact .book-title {
+        font-size: 14px;
+        margin: 0 0 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .book-card-compact .book-author {
+        font-size: 12px;
+        color: #888;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+.search-input {
+    flex: 1;
+    min-width: 220px;
     padding: 10px 14px;
     border: 1px solid #e6e1d8;
     border-radius: 6px;
     font-size: 15px;
     color: #2e2a24;
     background: #fff;
-    cursor: pointer;
-    min-width: 180px;
 }
 
-    .status-filter:focus {
+    .search-input:focus {
         outline: none;
         border-color: #1c5d99;
         box-shadow: 0 0 0 3px rgba(28, 93, 153, 0.15);
     }
 
-/* Кнопка добавления */
-.btn-add-book {
+.btn-search {
     padding: 10px 20px;
-    border-radius: 6px;
-    background-color: #1c5d99;
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 15px;
-    transition: background-color 0.2s ease, transform 0.1s ease;
-}
-
-    .btn-add-book:hover {
-        background-color: #164a7a;
-        transform: translateY(-1px);
-    }
-
-    .btn-add-book:active {
-        transform: translateY(0);
-    }
-
-/* Сетка книг */
-.books-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 24px;
-}
-
-/* Карточка книги */
-.book-card {
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-    .book-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-    }
-
-/* Обложка */
-.book-cover-placeholder {
-    width: 100%;
-    padding-top: 150%; /* Соотношение сторон 2:3 */
-    background-color: #f5f3ef;
-    position: relative;
-    overflow: hidden;
-}
-
-    .book-cover-placeholder img {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-.no-cover-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: #8a8378;
-    font-size: 14px;
-    text-align: center;
-}
-
-/* Информация о книге */
-.book-info {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-
-.book-title {
-    margin: 0 0 6px 0;
-    font-size: 18px;
-    font-weight: 700;
-    color: #2e2a24;
-    line-height: 1.3;
-}
-
-.book-author {
-    margin: 0 0 16px 0;
-    font-size: 14px;
-    color: #6b665e;
-}
-
-/* Подпись «100 / 100 стр.» */
-.book-pages-text {
-    margin: 0 0 6px 0;
-    font-size: 13px;
-    color: #555;
-    font-weight: 500;
-}
-
-/* Шкала прогресса */
-.progress-container {
-    margin: 4px 0 12px 0;
-}
-
-.progress-bar-bg {
-    height: 8px;
-    background-color: #e0e0e0;
-    border-radius: 4px;
-    overflow: hidden;
-    margin-bottom: 8px;
-}
-
-.progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #4CAF50, #2E7D32);
-    border-radius: 4px;
-    transition: width 0.4s ease-in-out;
-}
-
-/* Бейдж статуса под шкалой */
-.progress-status-badge {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    padding: 6px 12px;
-    border-radius: 20px;
-    display: inline-block;
-    letter-spacing: 0.5px;
-}
-
-/* Цвета бейджа по статусу — один набор на оба класса бейджа */
-.status-wanttoread {
-    background-color: #eef2ff;
-    color: #1c5d99;
-}
-
-.status-reading {
-    background-color: #fff8e6;
-    color: #d38b00;
-}
-
-.status-read {
-    background-color: #e8f5e9;
-    color: #2e7d32;
-}
-
-/* Форма прогресса на карточке */
-.card-progress-form {
-    margin: 12px 0;
-}
-
-.progress-inputs {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-}
-
-.pages-input {
-    width: 70px;
-    padding: 6px 8px;
-    border: 1px solid #e6e1d8;
-    border-radius: 6px;
-    font-size: 13px;
-    color: #2e2a24;
-    background: #fff;
-}
-
-.status-select {
-    flex: 1;
-    padding: 6px 8px;
-    border: 1px solid #e6e1d8;
-    border-radius: 6px;
-    font-size: 13px;
-    color: #2e2a24;
-    background: #fff;
-    cursor: pointer;
-    min-width: 0;
-}
-
-    .pages-input:focus,
-    .status-select:focus {
-        outline: none;
-        border-color: #1c5d99;
-        box-shadow: 0 0 0 3px rgba(28, 93, 153, 0.12);
-    }
-
-.save-progress-btn {
-    padding: 6px 10px;
     border: none;
     border-radius: 6px;
     background-color: #1c5d99;
     color: #fff;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
-    .save-progress-btn:hover {
+    .btn-search:hover {
         background-color: #164a7a;
     }
 
-/* Пагинация */
-.pagination {
-    margin-top: 32px;
+.in-library-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.btn-add-to-library {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1c5d99;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+    .btn-add-to-library:hover {
+        background-color: #164a7a;
+    }
+
+.btn-go-library {
+    padding: 10px 20px;
+    border-radius: 6px;
+    color: #1c5d99;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid #1c5d99;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+    .btn-go-library:hover {
+        background-color: #1c5d99;
+        color: #fff;
+    }
+
+.add-manually-row {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2e2a24;
+}
+
+.format-checkboxes {
     display: flex;
-    justify-content: center;
-    align-items: center;
     gap: 16px;
     flex-wrap: wrap;
 }
 
-.pagination-btn {
-    padding: 8px 16px;
-    border: 1px solid #e6e1d8;
-    border-radius: 6px;
-    color: #2e2a24;
+.format-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+    .format-checkbox input {
+        width: auto;
+    }
+
+.book-details-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #1c5d99;
     text-decoration: none;
-    font-size: 14px;
-    transition: border-color 0.2s ease, color 0.2s ease;
+    font-size: 16px;
 }
 
-    .pagination-btn:hover {
-        border-color: #1c5d99;
-        color: #1c5d99;
-    }
-
-.pagination-info {
-    color: #6b665e;
-    font-size: 14px;
+.book-details {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
 }
 
-/* Состояние пустой библиотеки */
-.empty-state {
-    text-align: center;
-    padding: 60px 20px;
-    color: #6b665e;
+.details-cover {
+    width: 320px;
+    flex-shrink: 0;
 }
 
-    .empty-state h2 {
-        font-family: 'Merriweather', Georgia, serif;
-        font-size: 24px;
-        color: #2e2a24;
-        margin-bottom: 12px;
-    }
-
-    .empty-state p {
-        margin-bottom: 20px;
-    }
-
-    .empty-state .btn-add-book {
-        display: inline-block;
-    }
-
-/* Утилита для скрытия текста лейбла у фильтра */
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-@media (max-width: 600px) {
-    .library-controls {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .status-filter {
+    .details-cover img {
         width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+        display: block;
     }
 
-    .books-grid {
-        grid-template-columns: 1fr;
+    .details-cover .no-cover-text {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 320px;
+        aspect-ratio: 2 / 3;
+        background: #f5f2ec;
+        border-radius: 10px;
+        color: #a39c8f;
+        font-size: 18px;
     }
 
-    .progress-inputs {
-        flex-wrap: wrap;
+.details-info h1 {
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: 42px;
+    color: #2e2a24;
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+}
+
+.details-author {
+    font-size: 20px;
+    color: #6b665e;
+    margin: 0 0 28px 0;
+}
+
+.details-facts {
+    font-size: 16px;
+}
+
+    .details-facts div {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 10px;
     }
 
-    .status-select {
-        flex-basis: 100%;
-        order: 3;
+    .details-facts dt {
+        color: #888;
+        min-width: 150px;
+        font-weight: 500;
+    }
+
+    .details-facts dd {
+        margin: 0;
+    }
+
+.details-description {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e5e5;
+}
+
+    .details-description h3 {
+        font-size: 18px;
+        margin: 0 0 10px;
+        color: #555;
+    }
+
+    .details-description p {
+        font-size: 16px;
+        line-height: 1.7;
+        margin: 0;
+        white-space: pre-line;
+    }
+
+.details-actions {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+    .details-actions .btn-add-to-library,
+    .details-actions .btn-go-library {
+        padding: 12px 28px;
+        font-size: 16px;
+    }
+
+@media (max-width: 700px) {
+    .book-details {
+        flex-direction: column;
+    }
+
+    .details-cover {
+        width: 240px;
     }
 }
-/* Страница добавления книги */
+.shelf-manage {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 380px;
+}
+
+.details-actions .btn-remove {
+    align-self: flex-start;
+}
+.empty-search {
+    max-width: 520px;
+    margin: 48px auto;
+    padding: 40px 32px;
+    background: #fff;
+    border: 1px solid #e6e1d8;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.empty-search h2 {
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: 24px;
+    color: #2e2a24;
+    margin: 0 0 10px;
+}
+
+.empty-search p {
+    color: #6b665e;
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.empty-search .empty-hint {
+    margin-bottom: 24px;
+}
+
+.empty-search .btn-add-book {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: #1c5d99;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+    .empty-search .btn-add-book:hover {
+        background-color: #164a7a;
+    }
 .add-book-page {
     max-width: 560px;
     margin: 0 auto;
-    padding: 24px;
+    padding: 32px 16px;
 }
 
     .add-book-page h1 {
         font-family: 'Merriweather', Georgia, serif;
-        font-size: 28px;
+        font-size: 32px;
         color: #2e2a24;
-        margin: 0 0 24px 0;
+        margin: 0 0 24px;
     }
 
-/* Форма */
 .add-book-form {
     background: #fff;
+    border: 1px solid #e6e1d8;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    padding: 28px;
 }
 
-/* Сводка ошибок формы */
-.validation-summary {
-    color: #c0392b;
-    background-color: #fdf0ef;
-    border: 1px solid #f5c6cb;
-    border-radius: 8px;
-    padding: 10px 14px;
-    font-size: 14px;
-}
-
-    .validation-summary:empty {
-        display: none;
-    }
-
-/* Группа: подпись + поле + ошибка */
 .form-group {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    margin-bottom: 18px;
 }
 
-    .form-group label {
+    .form-group label,
+    .form-group .form-label {
         font-size: 14px;
         font-weight: 600;
         color: #2e2a24;
     }
 
-/* Поле ввода — единый стиль для input, select и file */
 .form-input {
     width: 100%;
-    padding: 10px 14px;
+    padding: 10px 12px;
     border: 1px solid #e6e1d8;
     border-radius: 6px;
     font-size: 15px;
     color: #2e2a24;
     background: #fff;
-    font-family: inherit;
+    box-sizing: border-box;
 }
-
-    .form-input::placeholder {
-        color: #b5afa4;
-    }
 
     .form-input:focus {
         outline: none;
         border-color: #1c5d99;
-        box-shadow: 0 0 0 3px rgba(28, 93, 153, 0.12);
+        box-shadow: 0 0 0 3px rgba(28, 93, 153, 0.15);
     }
 
-    /* Файловый инпут: сделаем аккуратнее */
-    .form-input[type="file"] {
-        padding: 8px 10px;
-        font-size: 14px;
-    }
-
-        .form-input[type="file"]::file-selector-button {
-            padding: 8px 14px;
-            margin-right: 12px;
-            border: none;
-            border-radius: 6px;
-            background-color: #eef2f7;
-            color: #1c5d99;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-        }
-
-            .form-input[type="file"]::file-selector-button:hover {
-                background-color: #dde7f2;
-            }
-
-/* Два поля в одну строку */
-.form-row {
-    display: flex;
-    gap: 16px;
+textarea.form-input {
+    resize: vertical;
+    min-height: 100px;
 }
 
-    .form-row .form-group {
-        flex: 1;
+select.form-input {
+    width: auto;
+}
+
+.format-checkboxes {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 4px 0;
+}
+
+.format-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+    .format-checkbox input {
+        width: auto;
     }
 
-/* Ошибка под полем */
 .field-error {
     font-size: 13px;
     color: #c0392b;
 }
 
-/* Кнопки внизу */
+.validation-summary {
+    background-color: #fdf0ef;
+    border: 1px solid #e6b0ab;
+    border-radius: 6px;
+    color: #a94442;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+    .validation-summary ul {
+        margin: 0;
+        padding-left: 18px;
+    }
+
+    .validation-summary[validation-summary-success],
+    .validation-summary:empty {
+        display: none;
+    }
+
 .form-actions {
     display: flex;
-    gap: 12px;
     align-items: center;
-    margin-top: 8px;
+    gap: 14px;
+    margin-top: 24px;
 }
 
 .btn-add {
-    padding: 11px 24px;
+    padding: 12px 28px;
     border: none;
     border-radius: 6px;
     background-color: #1c5d99;
@@ -478,45 +453,48 @@
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease;
+    transition: background-color 0.2s ease;
 }
 
     .btn-add:hover {
         background-color: #164a7a;
-        transform: translateY(-1px);
-    }
-
-    .btn-add:active {
-        transform: translateY(0);
     }
 
 .btn-cancel {
-    padding: 11px 20px;
+    padding: 12px 20px;
     border-radius: 6px;
     color: #6b665e;
     text-decoration: none;
     font-size: 15px;
+    border: 1px solid #e6e1d8;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-    .btn-cancel:hover {
-        background-color: #f5f3ef;
-        color: #2e2a24;
-    }
+.btn-cancel:hover {
+    background-color: #f5f2ec;
+    color: #2e2a24;
+}
 
-/* Мобильная версия */
-@media (max-width: 600px) {
-    .form-row {
-        flex-direction: column;
-    }
+.cover-placeholder-colored {
+    aspect-ratio: 2 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+}
 
-    .form-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .btn-add,
-    .btn-cancel {
-        text-align: center;
-    }
+.cover-placeholder-title {
+    color: rgba(255, 255, 255, 0.95);
+    font-family: 'Merriweather', Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    word-break: break-word;
 }

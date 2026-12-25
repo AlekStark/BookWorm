@@ -1,0 +1,9 @@
+﻿@model string
+@{
+    var (gradientFrom, gradientTo) = BookWormWeb.Services.CoverPalette.GetGradient(Model);
+}
+
+<div class="cover-placeholder-colored"
+     style="background: linear-gradient(135deg, @gradientFrom, @gradientTo)">
+    <span class="cover-placeholder-title">@Model</span>
+</div>

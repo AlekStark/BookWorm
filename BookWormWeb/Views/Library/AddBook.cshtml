@@ -1,4 +1,5 @@
-﻿@model BookWormWeb.ViewModels.AddBookViewModel
+﻿@using BookWormWeb.Models.Enums
+@model BookWormWeb.ViewModels.AddBookViewModel
 @{
     ViewData["Title"] = "Добавить книгу";
 }
@@ -6,7 +7,6 @@
 <div class="add-book-page">
     <h1>Добавить книгу</h1>
 
-    <!-- Важно: asp-action="AddBook" — теперь ссылается на уникальный метод -->
     <form asp-action="AddBook" method="post" enctype="multipart/form-data" class="add-book-form">
         <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
 
@@ -23,23 +23,49 @@
         </div>
 
         <div class="form-group">
+            <label asp-for="PublishedYear"></label>
+            <input asp-for="PublishedYear" class="form-input" type="number" min="1450" max="2100"
+                   placeholder="Например: 1999" />
+            <span asp-validation-for="PublishedYear" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
             <label asp-for="Genre"></label>
             <input asp-for="Genre" class="form-input" placeholder="Например: Фантастика" />
             <span asp-validation-for="Genre" class="field-error"></span>
         </div>
 
-        <div class="form-row">
-            <div class="form-group">
-                <label asp-for="TotalPages"></label>
-                <input asp-for="TotalPages" class="form-input" type="number" min="1" />
-                <span asp-validation-for="TotalPages" class="field-error"></span>
-            </div>
+        <div class="form-group">
+            <label asp-for="Publisher"></label>
+            <input asp-for="Publisher" class="form-input" placeholder="Например: Эксмо" />
+            <span asp-validation-for="Publisher" class="field-error"></span>
+        </div>
 
-            <div class="form-group">
-                <label asp-for="PagesRead"></label>
-                <input asp-for="PagesRead" class="form-input" type="number" min="0" />
-                <span asp-validation-for="PagesRead" class="field-error"></span>
+        <div class="form-group">
+            <span class="form-label">Формат</span>
+            <div class="format-checkboxes">
+                @foreach (var format in Enum.GetValues<BookFormat>()
+                             .Cast<BookFormat>()
+                             .Where(f => f != BookFormat.None))
+                {
+                    var label = format switch
+                    {
+                        BookFormat.Paper => "Бумажная",
+                        BookFormat.Electronic => "Электронная",
+                        BookFormat.Audio => "Аудио",
+                        _ => format.ToString()
+                    };
+                    <label class="format-checkbox">
+                        <input type="checkbox" name="SelectedFormats" value="@format" /> @label
+                    </label>
+                }
             </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="TotalPages"></label>
+            <input asp-for="TotalPages" class="form-input" type="number" min="1" />
+            <span asp-validation-for="TotalPages" class="field-error"></span>
         </div>
 
         <div class="form-group">
@@ -49,16 +75,23 @@
         </div>
 
         <div class="form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="form-input" rows="4"
+                      placeholder="О чём эта книга…"></textarea>
+            <span asp-validation-for="Description" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
             <label asp-for="CoverUrl"></label>
             <input asp-for="CoverUrl" class="form-input" placeholder="https://..." />
             <span asp-validation-for="CoverUrl" class="field-error"></span>
         </div>
+
         <div class="form-group">
             <label asp-for="CoverFile"></label>
             <input asp-for="CoverFile" type="file" accept="image/jpeg,image/png,image/webp" class="form-input" />
             <span asp-validation-for="CoverFile" class="field-error"></span>
         </div>
-
 
         <div class="form-actions">
             <button type="submit" class="btn-add">Добавить книгу</button>

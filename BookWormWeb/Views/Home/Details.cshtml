@@ -1,0 +1,116 @@
+﻿@using BookWormWeb.Models.Enums
+@model BookWormWeb.ViewModels.Library.BookDetailsViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="book-details-page">
+    <a asp-action="Index" class="back-link">← К каталогу</a>
+
+    <div class="book-details">
+        <div class="details-cover">
+            @if (Model.CoverImage != null && Model.CoverImage.Length > 0)
+            {
+                <img src="data:@Model.CoverImageType;base64,@Convert.ToBase64String(Model.CoverImage)"
+                     alt="Обложка: @Model.Title" />
+            }
+            else if (!string.IsNullOrEmpty(Model.CoverUrl))
+            {
+                <img src="@Model.CoverUrl" alt="Обложка: @Model.Title" />
+            }
+            else
+            {
+                <partial name="_CoverPlaceholder" model="Model.Title" />
+            }
+        </div>
+
+
+        <div class="details-info">
+            <h1>@Model.Title</h1>
+            <p class="details-author">@Model.Author</p>
+
+            <dl class="details-facts">
+                @if (Model.PublishedYear.HasValue)
+                {
+                    <div><dt>Год издания:</dt><dd>@Model.PublishedYear</dd></div>
+                }
+                @if (!string.IsNullOrEmpty(Model.Genre))
+                {
+                    <div><dt>Жанр:</dt><dd>@Model.Genre</dd></div>
+                }
+                @if (!string.IsNullOrEmpty(Model.Publisher))
+                {
+                    <div><dt>Издательство:</dt><dd>@Model.Publisher</dd></div>
+                }
+                @if (!string.IsNullOrEmpty(Model.FormatText))
+                {
+                    <div><dt>Формат:</dt><dd>@Model.FormatText</dd></div>
+                }
+                @if (Model.TotalPages.HasValue && Model.TotalPages > 0)
+                {
+                    <div><dt>Страниц:</dt><dd>@Model.TotalPages</dd></div>
+                }
+                <div><dt>В библиотеках:</dt><dd>@Model.AddedCount чел.</dd></div>
+            </dl>
+
+            @if (!string.IsNullOrEmpty(Model.Description))
+            {
+                <div class="details-description">
+                    <h3>О книге</h3>
+                    <p>@Model.Description</p>
+                </div>
+            }
+
+            <div class="details-actions">
+                @if (!Model.IsInLibrary)
+                {
+                    <form asp-controller="Home" asp-action="AddToLibrary" method="post">
+                        <input type="hidden" name="bookId" value="@Model.Id" />
+                        <button type="submit" class="btn-add-to-library">+ В библиотеку</button>
+                    </form>
+                }
+                else
+                {
+                    <div class="shelf-manage">
+                        @if (Model.TotalPages.HasValue && Model.TotalPages > 0)
+                        {
+                            var progress = Math.Min(100, Math.Round(Model.PagesRead * 100.0 / Model.TotalPages.Value, 1));
+
+                            <p class="book-pages-text">@Model.PagesRead / @Model.TotalPages стр.</p>
+
+                            <div class="progress-bar-bg">
+                                <div class="progress-fill"
+                                     style="width: @progress.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)%"></div>
+                            </div>
+                        }
+
+                        <form asp-controller="Library" asp-action="UpdateProgress" method="post" class="card-progress-form">
+                            <input type="hidden" name="userBookId" value="@Model.UserBookId" />
+
+                            <div class="progress-inputs">
+                                <input type="number" name="pagesRead" value="@Model.PagesRead"
+                                       min="0" @(Model.TotalPages.HasValue && Model.TotalPages > 0
+                                            ? $"max={Model.TotalPages}"
+                                            : "")
+                                       class="pages-input" aria-label="Прочитано страниц" />
+
+                                <select name="status" class="status-select" aria-label="Статус">
+                                    <option value="WantToRead" selected="@(Model.Status == BookStatus.WantToRead)">Хочу прочитать</option>
+                                    <option value="Reading" selected="@(Model.Status == BookStatus.Reading)">В процессе</option>
+                                    <option value="Read" selected="@(Model.Status == BookStatus.Read)">Прочитано</option>
+                                </select>
+
+                                <button type="submit" class="save-progress-btn" title="Сохранить прогресс">✓</button>
+                            </div>
+                        </form>
+
+                        <form asp-controller="Home" asp-action="RemoveFromLibrary" method="post">
+                            <input type="hidden" name="userBookId" value="@Model.UserBookId" />
+                            <button type="submit" class="btn-remove">Убрать с полки</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
